@@ -1,0 +1,42 @@
+{
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs.",
+  "version": "1.0.0",
+  "patches": [
+    {
+      "name": "Disable ads",
+      "description": "Removes all client-side ads by reporting the account as a subscriber everywhere the app checks.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.tvb.mytvsuper",
+          "name": "myTV SUPER",
+          "description": null,
+          "apkFileType": "APK",
+          "appIconColor": "#E50914",
+          "signatures": [
+            "9b7bd6127019450538117789ba8f2cdacc9992e8fc77e53505c40569a78d6b45"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 24,
+              "description": null
+            },
+            {
+              "version": "8.3.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    }
+  ]
+}
