@@ -16,13 +16,8 @@ pluginManagement {
     }
 }
 
-plugins {
-    id("app.morphe.patches") version "2.1.0"
-}
-
-// Expose the MorpheApp registry for project-level dependency resolution so that
-// configurations like patcherProvidedClasspath can resolve app.morphe:* artifacts
-// (e.g. morphe-patcher) that the plugin adds as dependencies.
+// Must be declared BEFORE the plugins{} block so the registry is available when
+// the app.morphe.patches settings plugin configures patcherProvidedClasspath.
 dependencyResolutionManagement {
     repositories {
         mavenCentral()
@@ -36,4 +31,8 @@ dependencyResolutionManagement {
         }
         maven { url = uri("https://jitpack.io") }
     }
+}
+
+plugins {
+    id("app.morphe.patches") version "2.1.0"
 }
