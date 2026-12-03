@@ -36,6 +36,16 @@ jobs:
 
       # Semantic release runs its own Gradle build command.
       # Only dev and main branch will generate a release as specified by .releaserc
+      - name: Check morphe-patcher JAR contents
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -s -H "Authorization: token $GITHUB_TOKEN" \
+            "https://maven.pkg.github.com/MorpheApp/registry/app/morphe/morphe-patcher/2.8.1/morphe-patcher-2.8.1.jar" \
+            -o /tmp/mp.jar
+          echo "JAR size: $(wc -c < /tmp/mp.jar) bytes"
+          unzip -l /tmp/mp.jar | grep -E "util/|PatchList" || echo "NO util/ or PatchList entries"
+
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
         id: release
