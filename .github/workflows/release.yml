@@ -40,11 +40,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -s -H "Authorization: token $GITHUB_TOKEN" \
+          AUTH=$(echo -n "${{ github.actor }}:$GITHUB_TOKEN" | base64)
+          curl -s -H "Authorization: Basic $AUTH" \
             "https://maven.pkg.github.com/MorpheApp/registry/app/morphe/morphe-patcher/2.8.1/morphe-patcher-2.8.1.jar" \
             -o /tmp/mp.jar
           echo "JAR size: $(wc -c < /tmp/mp.jar) bytes"
-          unzip -l /tmp/mp.jar | grep -E "util/|PatchList" || echo "NO util/ or PatchList entries"
+          unzip -l /tmp/mp.jar 2>&1 | grep -E "util/|PatchList" || echo "NO util/ or PatchList entries"
+          echo "--- All top-level packages in JAR ---"
+          unzip -l /tmp/mp.jar 2>&1 | grep "\.class$" | awk '{print $4}' | cut -d'/' -f1-2 | sort -u | head -20
 
       - name: Release
         uses: cycjimmy/semantic-release-action@v8
