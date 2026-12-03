@@ -19,3 +19,21 @@ pluginManagement {
 plugins {
     id("app.morphe.patches") version "2.1.0"
 }
+
+// Expose the MorpheApp registry for project-level dependency resolution so that
+// configurations like patcherProvidedClasspath can resolve app.morphe:* artifacts
+// (e.g. morphe-patcher) that the plugin adds as dependencies.
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+        maven {
+            name = "GitHubPackages"
+            url = uri("https://maven.pkg.github.com/MorpheApp/registry")
+            credentials {
+                username = providers.gradleProperty("gpr.user").orNull ?: System.getenv("GITHUB_ACTOR")
+                password = providers.gradleProperty("gpr.key").orNull ?: System.getenv("GITHUB_TOKEN")
+            }
+        }
+        maven { url = uri("https://jitpack.io") }
+    }
+}
