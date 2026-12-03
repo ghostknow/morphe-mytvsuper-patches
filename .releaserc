@@ -57,7 +57,6 @@
       {
         "assets": [
           "CHANGELOG.md",
-          "gradle.properties",
           "patches-bundle.json",
           "patches-list.json",
           "README.md"
