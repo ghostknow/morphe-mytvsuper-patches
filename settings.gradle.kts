@@ -17,13 +17,5 @@ pluginManagement {
 }
 
 plugins {
-    id("app.morphe.patches") version "2.1.0"
-}
-
-// Expose the settings build-script classpath (which contains the app.morphe.patches plugin JAR)
-// to subprojects via rootProject extra properties.  JavaExec tasks (like generatePatchesList)
-// need this to reach app.morphe.util.PatchListGeneratorKt at runtime.
-val morphePluginJars = files(buildscript.configurations.getByName("classpath").files)
-gradle.rootProject {
-    extensions.extraProperties["morphePluginJars"] = morphePluginJars
+    id("app.morphe.patches") version "2.1.2"
 }
